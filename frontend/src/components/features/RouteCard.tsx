@@ -46,13 +46,11 @@ export const RouteCard: React.FC<RouteCardProps> = ({ route }) => {
         </div>
         {/* Mode icon housing */}
         <motion.div
-          whileHover={{ rotate: 6, scale: 1.1 }}
-          transition={{ duration: 0.2, ease: [0.175, 0.885, 0.32, 1.275] }}
-          className={`
-            h-16 w-16 rounded-full flex items-center justify-center
-            bg-[var(--background)] shadow-[var(--shadow-floating)]
-            ${modeColors[mode]}
-          `}
+          whileHover={{ rotate: 6, scale: 1.05 }}
+          transition={{ duration: 0.2 }}
+          className={
+            `h-16 w-16 rounded-full flex items-center justify-center bg-gray-50 shadow-md ${modeColors[mode]}`
+          }
         >
           <ModeIcon mode={mode} size={30} />
         </motion.div>
@@ -79,17 +77,12 @@ export const RouteCard: React.FC<RouteCardProps> = ({ route }) => {
       </div>
 
       {/* Divider */}
-      <div className="h-px bg-[var(--muted)] shadow-[0_1px_0_rgba(255,255,255,0.8)]" />
+      <div className="h-px bg-gray-100" />
 
       {/* ETA + Cost */}
       <div className="grid grid-cols-2 gap-4">
         {/* ETA */}
-        <div
-          className="
-            flex flex-col gap-2 p-4 rounded-[8px]
-            bg-[var(--background)] shadow-[var(--shadow-recessed)]
-          "
-        >
+        <div className="flex flex-col gap-2 p-4 rounded-lg bg-gray-50 shadow-sm">
           <div className="flex items-center gap-2">
             <Clock size={14} className="text-[var(--text-muted)]" />
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
@@ -106,22 +99,17 @@ export const RouteCard: React.FC<RouteCardProps> = ({ route }) => {
         </div>
 
         {/* Cost */}
-        <div
-          className="
-            flex flex-col gap-2 p-4 rounded-[8px]
-            bg-[var(--background)] shadow-[var(--shadow-recessed)]
-          "
-        >
+        <div className="flex flex-col gap-2 p-4 rounded-lg bg-gray-50 shadow-sm">
           <div className="flex items-center gap-2">
-            <DollarSign size={14} className="text-[var(--text-muted)]" />
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
+            <DollarSign size={14} className="text-slate-500" />
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-500">
               Total Cost
             </span>
           </div>
-          <span className="font-mono text-3xl font-bold text-[var(--accent)] leading-none">
+          <span className="text-3xl font-bold text-green-600 leading-none">
             ${cost_usd.toLocaleString()}
           </span>
-          <span className="font-mono text-xs text-green-600 font-bold uppercase tracking-wide">
+          <span className="text-xs text-green-600 font-semibold uppercase tracking-wide">
             Within budget
           </span>
         </div>
@@ -129,8 +117,10 @@ export const RouteCard: React.FC<RouteCardProps> = ({ route }) => {
 
       {/* Mode badge */}
       <Badge variant="dark" className="self-start">
-        <ModeIcon mode={mode} size={12} />
-        {modeLabels[mode]}
+        <div className="flex items-center gap-2">
+          <ModeIcon mode={mode} size={12} />
+          <span className="text-sm font-semibold">{modeLabels[mode]}</span>
+        </div>
       </Badge>
     </Card>
   );

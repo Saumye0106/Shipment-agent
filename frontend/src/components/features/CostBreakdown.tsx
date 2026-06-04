@@ -39,25 +39,12 @@ export const CostBreakdown: React.FC<CostBreakdownProps> = ({ breakdown, totalCo
   ];
 
   return (
-    <div
-      className="
-        relative rounded-[16px] p-6 overflow-hidden
-        bg-[var(--dark-panel)]
-        shadow-[8px_8px_20px_rgba(0,0,0,0.5),_-2px_-2px_8px_rgba(255,255,255,0.05)]
-        scanlines
-        flex flex-col gap-4
-        h-full
-      "
-    >
+    <div className="relative rounded-2xl p-6 overflow-hidden bg-slate-800 text-white shadow-lg flex flex-col gap-4 h-full">
       {/* Panel header */}
       <div className="flex items-center justify-between z-10 relative">
         <div className="flex flex-col gap-0.5">
-          <span className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-[rgba(255,255,255,0.4)]">
-            Cost Readout
-          </span>
-          <span className="font-mono text-lg font-bold text-white text-shadow-dark">
-            ${totalCost.toLocaleString()}
-          </span>
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Cost Readout</span>
+          <span className="text-lg font-bold text-white">${totalCost.toLocaleString()}</span>
         </div>
         <LED color="green" label="Budget OK" animate />
       </div>
@@ -94,11 +81,11 @@ export const CostBreakdown: React.FC<CostBreakdownProps> = ({ breakdown, totalCo
                 className="h-2 w-2 rounded-full flex-shrink-0"
                 style={{ backgroundColor: COLORS[i], boxShadow: `0 0 6px ${COLORS[i]}` }}
               />
-              <span className="font-mono text-xs uppercase tracking-widest text-[rgba(255,255,255,0.5)]">
+              <span className="text-xs uppercase tracking-wider text-slate-300">
                 {LABELS[i]}
               </span>
             </div>
-            <span className="font-mono text-xs font-bold text-white">
+            <span className="text-xs font-bold text-white">
               ${entry.value.toLocaleString()}
             </span>
           </div>
@@ -110,12 +97,8 @@ export const CostBreakdown: React.FC<CostBreakdownProps> = ({ breakdown, totalCo
 
       {/* Total */}
       <div className="flex items-center justify-between z-10 relative">
-        <span className="font-mono text-xs font-bold uppercase tracking-widest text-[rgba(255,255,255,0.4)]">
-          Total
-        </span>
-        <span className="font-mono text-sm font-bold text-[var(--accent)]">
-          ${totalCost.toLocaleString()} USD
-        </span>
+        <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Total</span>
+        <span className="text-sm font-bold text-green-400">${totalCost.toLocaleString()} USD</span>
       </div>
     </div>
   );

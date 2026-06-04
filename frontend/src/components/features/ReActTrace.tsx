@@ -119,32 +119,14 @@ export const ReActTrace: React.FC<ReActTraceProps> = ({ steps, reasoning }) => {
   const [openStep, setOpenStep] = useState<number | null>(null);
 
   return (
-    <div
-      className="
-        relative rounded-[16px] overflow-hidden
-        bg-[var(--dark-panel)]
-        shadow-[8px_8px_20px_rgba(0,0,0,0.5),_-2px_-2px_8px_rgba(255,255,255,0.05)]
-        scanlines
-        flex flex-col
-        h-full
-      "
-    >
+    <div className="relative rounded-2xl overflow-hidden bg-white shadow-lg flex flex-col h-full">
       {/* Panel bezel header */}
-      <div
-        className="
-          flex items-center justify-between px-5 py-3
-          bg-[rgba(0,0,0,0.25)]
-          border-b border-[rgba(255,255,255,0.07)]
-          relative z-10
-        "
-      >
+      <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 relative z-10">
         <div className="flex items-center gap-2.5">
-          <div className="h-3 w-3 rounded-full bg-[var(--accent)] shadow-[var(--shadow-glow-red)] animate-pulse" />
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[rgba(255,255,255,0.5)]">
-            Agent Log
-          </span>
+          <div className="h-3 w-3 rounded-full bg-green-500 animate-pulse" />
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Agent Log</span>
         </div>
-        <Badge variant="dark" className="text-[9px] border border-[rgba(255,255,255,0.1)]">
+        <Badge variant="default" className="text-xs">
           {steps.length} steps
         </Badge>
       </div>
@@ -162,20 +144,9 @@ export const ReActTrace: React.FC<ReActTraceProps> = ({ steps, reasoning }) => {
       </div>
 
       {/* Reasoning footer */}
-      <div
-        className="
-          px-5 py-4
-          bg-[rgba(0,0,0,0.2)]
-          border-t border-[rgba(255,255,255,0.07)]
-          relative z-10
-        "
-      >
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[rgba(255,255,255,0.3)] block mb-2">
-          Final Reasoning
-        </span>
-        <p className="font-mono text-xs text-[rgba(255,255,255,0.55)] leading-relaxed">
-          {reasoning}
-        </p>
+      <div className="px-5 py-4 border-t border-gray-100 relative z-10">
+        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Final Reasoning</span>
+        <p className="text-sm text-slate-700 leading-relaxed">{reasoning}</p>
       </div>
     </div>
   );
