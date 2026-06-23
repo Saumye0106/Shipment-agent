@@ -1,4 +1,4 @@
-# 🚢 Shipment Agent — DeepFrog AI Hackathon · Track 1
+# Shipment Agent
 
 AI-powered logistics route optimizer. Type a shipment request in plain English — the agent evaluates air, sea, and road options and returns an optimal route with cost breakdown, ETA, risk flags, and full reasoning.
 
