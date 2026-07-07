@@ -1,6 +1,7 @@
 
-import random
 import asyncio
+import hashlib
+import random
 from typing import Optional
 import os
 
@@ -27,8 +28,14 @@ async def _call_with_retry(tool_func, max_retries: int = 3, **kwargs):
 
 def _deterministic_random(seed: int, *values: str) -> str:
     """Select a deterministic value based on seed."""
-    random.seed(seed)
-    return random.choice(values)
+    rng = random.Random(seed)
+    return rng.choice(values)
+
+
+def _stable_seed(*values: str) -> int:
+    payload = "|".join(values).encode("utf-8")
+    digest = hashlib.sha256(payload).hexdigest()
+    return int(digest[:8], 16)
 
 
 # Pricing tool
@@ -50,15 +57,15 @@ async def pricing_tool(
 
     try:
         # Create deterministic seed from inputs
-        seed = hash(f"{origin}-{destination}-{mode}-{weight_kg}") % 10000
+        seed = _stable_seed(origin, destination, mode, str(weight_kg))
 
         # Base costs per mode (air is fastest/expensive, sea is slowest/cheap, road is mid)
         base_cost_per_kg = {"air": 3.5, "sea": 1.2, "road": 2.2}
         base_cost = base_cost_per_kg.get(mode, 2.5)
 
         # Add some variation
-        random.seed(seed)
-        variation = random.uniform(0.95, 1.05)
+        rng = random.Random(seed)
+        variation = rng.uniform(0.95, 1.05)
         cost_usd = base_cost * weight_kg * variation
 
         # Select carrier
@@ -90,11 +97,11 @@ async def weather_tool(
         raise NotImplementedError("Real weather API not implemented")
 
     try:
-        seed = hash(f"{origin}-{destination}-{mode}-weather") % 10000
-        random.seed(seed)
+        seed = _stable_seed(origin, destination, mode, "weather")
+        rng = random.Random(seed)
 
         # Weighted risk selection (more likely to be low risk)
-        risk = random.choices(
+        risk = rng.choices(
             ["low", "medium", "high"],
             weights=[60, 25, 15],
             k=1
@@ -131,12 +138,12 @@ async def congestion_tool(
         raise NotImplementedError("Real congestion API not implemented")
 
     try:
-        seed = hash(f"{origin}-{destination}-{mode}-congestion") % 10000
-        random.seed(seed)
+        seed = _stable_seed(origin, destination, mode, "congestion")
+        rng = random.Random(seed)
 
         # Mode-specific base delays
         base_delays = {"air": 0, "sea": 3, "road": 1}
-        delay_days = base_delays.get(mode, 1) + random.randint(0, 2)
+        delay_days = base_delays.get(mode, 1) + rng.randint(0, 2)
 
         status = "clear" if delay_days == 0 else "moderate" if delay_days <= 2 else "severe"
         port_code = f"PORT-{mode[:1].upper()}{seed % 100}"
