@@ -5,7 +5,7 @@ import random
 from typing import Optional
 import os
 
-from .models import PricingResult, WeatherResult, CongestionResult
+from .models import PricingResult, PricingQuote, WeatherResult, CongestionResult
 
 
 class ToolError(Exception):
@@ -76,7 +76,17 @@ async def pricing_tool(
         }
         carrier = _deterministic_random(seed, *carriers.get(mode, ["GenericCarrier"]))
 
-        return PricingResult(mode=mode, cost_usd=round(cost_usd, 2), carrier=carrier)
+        return PricingResult(
+            mode=mode,
+            quotes=[
+                PricingQuote(
+                    carrier=carrier,
+                    service="Standard",
+                    cost_usd=round(cost_usd, 2),
+                    transit_days=0,
+                )
+            ],
+        )
     except Exception as e:
         raise ToolError(f"Pricing tool failed: {e}")
 
@@ -149,9 +159,11 @@ async def congestion_tool(
         port_code = f"PORT-{mode[:1].upper()}{seed % 100}"
 
         return CongestionResult(
+            mode=mode,
+            port_name=f"{destination} Port",
             port_code=port_code,
             delay_days=delay_days,
-            status=status
+            status=status,
         )
     except Exception as e:
         raise ToolError(f"Congestion tool failed: {e}")

@@ -128,19 +128,21 @@ class PricingAgent:
 
         for response in responses:
 
-            base = response.cost_usd
+            base_quote = response.quotes[0]
+            base = base_quote.cost_usd
+            carrier = base_quote.carrier
 
             quotes = [
 
                 PricingQuote(
-                    carrier=response.carrier,
+                    carrier=carrier,
                     service="Standard",
                     cost_usd=base,
                     transit_days=self._estimate_days(response.mode),
                 ),
 
                 PricingQuote(
-                    carrier=f"{response.carrier} Express",
+                    carrier=f"{carrier} Express",
                     service="Express",
                     cost_usd=round(base * 1.18, 2),
                     transit_days=max(
@@ -150,7 +152,7 @@ class PricingAgent:
                 ),
 
                 PricingQuote(
-                    carrier=f"{response.carrier} Economy",
+                    carrier=f"{carrier} Economy",
                     service="Economy",
                     cost_usd=round(base * 0.92, 2),
                     transit_days=self._estimate_days(response.mode) + 2,
