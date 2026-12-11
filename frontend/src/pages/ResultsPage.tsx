@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import type { ShipmentResult } from '../types/shipment';
-import { Navbar } from '../components/layout/Navbar';
+// layout is handled by DashboardLayout (Header + Sidebar)
 import { LoadingScreen } from '../components/features/LoadingScreen';
 import { RouteCard } from '../components/features/RouteCard';
 import { CostBreakdown } from '../components/features/CostBreakdown';
@@ -64,7 +64,6 @@ export const ResultsPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <LoadingScreen isVisible={isLoading} />
-      <Navbar />
 
       {!isLoading && (
         <main className="flex-1 max-w-[72rem] mx-auto w-full px-6 md:px-12 py-10">
@@ -124,9 +123,9 @@ export const ResultsPage: React.FC = () => {
 
       {/* Footer */}
       {!isLoading && (
-        <footer className="py-6 px-6 md:px-12 border-t border-[var(--muted)] shadow-[0_-1px_0_rgba(255,255,255,0.8)] mt-auto">
+        <footer className="py-6 px-6 md:px-12 border-t border-gray-100 mt-auto">
           <div className="max-w-[72rem] mx-auto">
-            <span className="font-mono text-xs text-[var(--text-muted)]">
+            <span className="text-xs text-slate-500">
               DeepFrog AI Hackathon · Track 1 · Team Alpha
             </span>
           </div>

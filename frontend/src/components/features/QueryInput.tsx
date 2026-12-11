@@ -66,7 +66,7 @@ export const QueryInput: React.FC<QueryInputProps> = ({ onSubmitStart }) => {
 
       {/* Example query chips */}
       <div className="flex flex-col gap-2">
-        <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">
+        <span className="text-xs uppercase tracking-widest text-slate-500">
           Try an example:
         </span>
         <div className="flex flex-wrap gap-2">
@@ -76,18 +76,9 @@ export const QueryInput: React.FC<QueryInputProps> = ({ onSubmitStart }) => {
               type="button"
               onClick={() => setQuery(example)}
               disabled={isLoading}
-              className="
-                text-left text-xs font-mono text-[var(--text-muted)]
-                rounded-[8px] px-3 py-2
-                bg-[var(--background)] shadow-[var(--shadow-recessed)]
-                hover:text-[var(--accent)] hover:shadow-[var(--shadow-card)]
-                active:shadow-[var(--shadow-pressed)]
-                transition-all duration-200
-                disabled:opacity-40 disabled:cursor-not-allowed
-                max-w-xs truncate
-              "
+              className="text-left text-xs text-slate-500 rounded-md px-3 py-2 bg-gray-50 hover:bg-gray-100 transition"
             >
-              <Zap size={10} className="inline mr-1.5 text-[var(--accent)]" />
+              <Zap size={12} className="inline mr-2 text-green-500" />
               {example.length > 55 ? example.slice(0, 55) + '…' : example}
             </button>
           ))}
@@ -107,3 +98,5 @@ export const QueryInput: React.FC<QueryInputProps> = ({ onSubmitStart }) => {
     </motion.form>
   );
 };
+
+export default QueryInput;

@@ -25,22 +25,13 @@ export const RiskFlags: React.FC<RiskFlagsProps> = ({ flags }) => {
         {flags.map((flag, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, x: -10 }}
+            initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.1, duration: 0.3 }}
-            className="
-              flex items-start gap-3 p-3 rounded-[8px]
-              bg-[var(--background)] shadow-[var(--shadow-recessed)]
-            "
+            transition={{ delay: i * 0.06, duration: 0.28 }}
+            className="flex items-start gap-3 p-3 rounded-lg bg-gray-50"
           >
-            <AlertTriangle
-              size={14}
-              className="text-amber-500 flex-shrink-0 mt-0.5"
-              strokeWidth={2}
-            />
-            <span className="font-mono text-xs text-[var(--text-muted)] leading-relaxed">
-              {flag}
-            </span>
+            <AlertTriangle size={14} className="text-amber-500 flex-shrink-0 mt-0.5" strokeWidth={2} />
+            <span className="text-sm text-slate-600 leading-relaxed">{flag}</span>
           </motion.div>
         ))}
       </div>
