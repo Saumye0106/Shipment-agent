@@ -1,129 +1,61 @@
-# Shipment Agent
+# Shipment Agent 3.1
 
-AI-powered logistics route optimizer. Type a shipment request in plain English — the agent evaluates air, sea, and road options and returns an optimal route with cost breakdown, ETA, risk flags, and full reasoning.
+A local, free freight-planning agent with a cinematic interface. Describe a shipment; it compares air, sea and road, checks weather and port delays, and shows every step of its reasoning. Five pages, a 3D-perspective harbour scene, a tool-using backend and 94 automated tests.
 
----
+Python 3.10+ and a modern browser are all you need. No API keys, accounts or paid services, and no build step.
 
-## Quick Start (one command)
+## Run
 
-```bash
-cp .env.example .env   # fill in your API keys (or leave MOCK_*=true for demo)
-docker compose up --build
+```sh
+python -m backend.server          # then open http://127.0.0.1:8000   (Windows: py -m backend.server)
 ```
 
-| Service  | URL                    |
-|----------|------------------------|
-| Frontend | http://localhost:3000  |
-| Backend  | http://localhost:8000  |
-| API Docs | http://localhost:8000/docs |
+Optional live weather (free, no key): `SHIPMENT_LIVE=1 python -m backend.server`. It uses Open-Meteo for the next 7 days and falls back to the built-in seasonal model if the network fails. Open-Meteo asks for attribution and non-commercial use; the footer and header chip credit it. `PORT` changes the port. History lives in `data/shipments.db`.
 
----
+## Pages
 
-## Team Structure
+| Page | What it does |
+|---|---|
+| `/` | Poster hero that scales with the window: eclipse rays, a 3D container ship at dusk, live sample lanes that drive the giant numeral, and a real agent trace that streams in as you scroll |
+| `/planner` | Plain-English or form input, a dim-maroon route map with glowing routes, count-up decision, cost and ETA breakdowns, streaming trace, nearest-miss with one-click retry |
+| `/compare` | Sliders for budget, deadline and month; the cost-vs-time chart and the winner update live; nothing is saved |
+| `/archive` | Count-up stats, search, open, delete and export of every saved plan |
+| `/how-it-works` | The loop drawn as an eclipse, the data sources, and what the estimates cannot claim |
 
-| Team | Members | Responsibilities |
-|------|---------|-----------------|
-| **Team Alpha** | Frontend, DevOps & Cloud | React UI · Docker · Jenkins CI · API integrations |
-| **Team Beta**  | Backend, Agent & MLOps   | FastAPI · LangChain ReAct loop · Claude 3.5 Sonnet |
+## Design language: "Alignment"
 
----
+One idea: cost, time and risk line up like an eclipse. Colour: Shadow `#1D070D`, Signal `#F0306A`, Flush `#FF7A9E`, Blush `#FFC9D6`, Paper `#FFF1F4`, Ink `#2A0F16`. Type: Unbounded (titles), Instrument Serif italic (glowing accents and captions), IBM Plex Mono (every figure). Motifs: split horizon, eclipse rays, glow sphere with halftone, a perspective-projected ship, ghost numerals, grain and dust. All fonts are bundled under the SIL OFL.
 
-## Repository Structure
+## Motion
 
-```
-shipment-agent/
-├── frontend/               ← React 18 + TypeScript + Tailwind (Team Alpha)
-│   ├── src/
-│   │   ├── components/     ← RouteCard, CostChart, ReActTrace, ShipmentForm
-│   │   ├── api/            ← axios client → POST /ship
-│   │   ├── hooks/          ← useShipment (loading/error state)
-│   │   └── types/          ← TypeScript interfaces matching PDR §8 schema
-│   ├── Dockerfile          ← multi-stage: node build → nginx serve
-│   └── nginx.conf          ← SPA routing + /ship proxy
-│
-├── backend/                ← FastAPI + LangChain agent (Team Beta)
-│   ├── main.py             ← POST /ship endpoint
-│   ├── agent/              ← ReAct loop, scoring, decision engine
-│   └── Dockerfile
-│
-├── api-integrations/       ← External API wrappers (Team Alpha)
-│   ├── pricing_tool.py     ← Freightos API (MOCK_PRICING=true for demo)
-│   ├── weather_tool.py     ← OpenWeatherMap (MOCK_WEATHER=true for demo)
-│   └── congestion_tool.py  ← MarineTraffic (MOCK_CONGESTION=true for demo)
-│
-├── docker-compose.yml      ← Full stack: backend + frontend + redis
-├── Jenkinsfile             ← CI: lint → test → build → smoke test → push
-├── .env.example            ← All required env vars (copy to .env)
-└── README.md
+Letter-by-letter headline rise, staggered blur-in reveals, depth parallax on the hero layers and a cursor light (fine pointers only), count-up numerals, a streaming agent trace, route draw plus a travelling ship on the map, cross-page View Transitions with a persistent header, and press states on every control. Everything stops under `prefers-reduced-motion`. Parallax is transform-only and its loop idles when nothing moves.
+
+## Tests
+
+```sh
+python -m unittest discover -s tests -v                       # 77 fast tests, no extra installs
+pip install -r requirements-dev.txt && playwright install chromium
+python -m unittest tests.test_browser -v                      # 17 real-browser end-to-end tests (about 2 minutes)
 ```
 
----
+Browser tests fail on any console error or Content-Security-Policy violation, and also check: mobile overflow, accessible names, reduced motion, contrast, parallax, header state, streaming trace, and that what-if never saves. CI (`.github/workflows/test.yml`) runs both suites.
 
-## Frontend Development
+## Rebuilding assets
 
-```bash
-cd frontend
-npm install
-npm run dev        # → http://localhost:3000 with HMR
-npm run test       # run Vitest unit tests
-npm run build      # production build to dist/
-```
+`make pages` regenerates the HTML from one shell (`tools/build_pages.py`). `make scenes` regenerates the 3D harbour art (`tools/build_scenes.py`, deterministic). `make chart` rebuilds the Mercator coastlines from Natural Earth.
 
-The Vite dev server proxies `/ship` and `/health` to `http://localhost:8000` — no CORS issues during development.
+## Architecture
 
----
+Browser (static HTML, CSS, ES modules) → Python stdlib HTTP server → agent loop (`backend/engine.py`) → tools (`backend/tools.py`: pricing, weather, congestion) and maritime network (`backend/seagraph.py`) → SQLite. Sea routes come from a simplified network (Suez, Malacca, Panama, the Cape), within about 5% of published distances on five benchmark lanes.
 
-## API Integrations
+## API
 
-All three tools live in `api-integrations/` and are imported by the backend agent:
+`GET /api/health | meta | cities | catalog | history | history/<id>`, `DELETE /api/history/<id>`, `POST /api/parse {raw_query}`, `POST /api/ship {...}` (add `"save": false` to skip storing). Responses include `agent_trace`, `alternatives` (with `path` for sea), `nearest_miss`, `risk_flags`, `data_status`, `data_sources`. Invalid input returns 422.
 
-| Tool | API | Mock Mode |
-|------|-----|-----------|
-| `pricing_tool` | Freightos | `MOCK_PRICING=true` |
-| `weather_tool` | OpenWeatherMap | `MOCK_WEATHER=true` (or no key) |
-| `congestion_tool` | MarineTraffic | `MOCK_CONGESTION=true` (or no key) |
+## Honest limits
 
-All tools include realistic mock data so the demo works without live API keys.
+Planning estimates, not quotes. Rates, congestion and offline weather are models. Live weather covers only the next 7 days. Carrier schedules, customs and booking are not checked. The harbour scene is illustration, not data. The parser is rule-based. No authentication: the server binds to loopback only, rejects non-local `Host` headers, and must not be exposed publicly. The Home hero is a poster scaled to the window (capped at 2200px wide) with a simplified stacked layout below 980px.
 
----
+## More
 
-## CI/CD (Jenkins)
-
-The `Jenkinsfile` runs on every push:
-
-1. **Backend tests** — `pytest` (Team Beta's coverage)
-2. **Frontend tests** — `vitest` + ESLint
-3. **Build images** — `docker compose build`
-4. **Integration smoke test** — spins up the full stack, hits `POST /ship`, validates the JSON schema
-5. **Push to GHCR** — only on `main` branch (requires `ghcr-credentials` in Jenkins)
-
----
-
-## POST /ship — JSON Schema
-
-```json
-{
-  "selected_route": {
-    "mode": "sea",
-    "carrier": "Maersk",
-    "origin": "Dubai (AEJEA)",
-    "destination": "Rotterdam (NLRTM)",
-    "eta_days": 4,
-    "cost_usd": 3650.00
-  },
-  "cost_breakdown": {
-    "freight": 3100.00,
-    "handling": 350.00,
-    "insurance": 200.00
-  },
-  "reasoning": "Sea via Suez meets 5-day SLA at $3,650 — $350 under budget.",
-  "risk_flags": ["Moderate weather risk over Arabian Sea"],
-  "agent_trace": [
-    { "step": 1, "thought": "...", "action": "pricing_tool", "observation": "..." }
-  ]
-}
-```
-
----
-
-*DeepFrog AI Hackathon — Track 1 · Intelligent Shipment Orchestration Agent*
+`docs/REVIEW.md` (the code review: findings, fixes, evidence), `docs/proposed-cleanup.patch` (dead code, not applied), `docs/ACTION-PLAN.md` (status, next steps, quality gates, risks), `docs/design-v3.md`, `docs/Original-PDR.docx`.
