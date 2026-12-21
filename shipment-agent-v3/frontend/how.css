@@ -1,0 +1,17 @@
+body.how .site:not(.scrolled){--fg:var(--ink)}
+.how-top{position:relative;background:var(--paper);color:var(--ink);padding:clamp(120px,14vw,190px) 0 0;overflow:hidden}.how-top .dust{position:absolute;inset:0;background:url(/assets/dust.png);opacity:.5}
+.how-top .ghost5{position:absolute;right:2%;top:2%;font-size:clamp(200px,30vw,440px);color:var(--signal);opacity:.08;pointer-events:none}
+.how-top p{font-size:clamp(18px,1.7vw,22px);max-width:30ch;margin:0 0 clamp(30px,6vw,80px);color:var(--ink)}
+.how-top h1{font-size:clamp(56px,12vw,170px);margin:0;color:var(--shadow);line-height:.92;padding-bottom:.04em}
+.how-line{height:3px;background:linear-gradient(90deg,#f0306a00,#f0306a 16%,#ffc9d6 50%,#f0306a 84%,#f0306a00);box-shadow:0 0 30px 6px #f0306a99;position:relative;z-index:2}
+.how-dark{position:relative;background:var(--shadow);padding:clamp(20px,3vw,40px) 0 clamp(60px,8vw,110px);overflow:hidden}
+.works{font-size:clamp(56px,12vw,170px);line-height:1.02;filter:drop-shadow(0 0 30px #f0306a88)}
+.how-dark .acc{font:italic 400 clamp(26px,3.6vw,50px)/1.1 var(--sf);color:var(--blush);max-width:20ch;margin:8px 0 clamp(24px,4vw,60px)}
+.how-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(20px,4vw,60px);align-items:center}
+.orbit-wrap{position:relative}.orbit{width:100%;height:auto;overflow:visible;display:block}
+.orb-ring{animation:ringflow 40s linear infinite}@keyframes ringflow{to{stroke-dashoffset:-360}}
+.node{animation:pulse 3.6s var(--ease-io) infinite}.node:nth-of-type(2){animation-delay:.7s}.node:nth-of-type(3){animation-delay:1.4s}@keyframes pulse{50%{opacity:.55}}
+.loop-list{display:none;margin-top:20px}.notes{margin:18px 0 0;font-size:16px;opacity:.85}
+@media(max-width:900px){.how-grid{grid-template-columns:minmax(0,1fr)}.orbit .lbl{display:none}.loop-list{display:block}}
+@media(prefers-reduced-motion:reduce){.orb-ring,.node{animation:none}}
+.how-grid .scroll table{min-width:0}.how-grid td,.how-grid th{padding:10px 6px}.how-grid td:last-child{text-align:right}.how-grid .tag{white-space:nowrap}
