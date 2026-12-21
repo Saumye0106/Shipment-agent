@@ -1,0 +1,737 @@
+test_bad_month (test_agent.AgentTests.test_bad_month) ... ok
+test_classify_live (test_agent.AgentTests.test_classify_live) ... ok
+test_cross_border_road_delay (test_agent.AgentTests.test_cross_border_road_delay) ... ok
+test_eta_breakdown_sums (test_agent.AgentTests.test_eta_breakdown_sums) ... ok
+test_live_failure_falls_back (test_agent.AgentTests.test_live_failure_falls_back) ... ok
+test_live_success_and_cache (test_agent.AgentTests.test_live_success_and_cache) ... ok
+test_nearest_miss (test_agent.AgentTests.test_nearest_miss) ... ok
+test_nearest_miss_absent_when_feasible (test_agent.AgentTests.test_nearest_miss_absent_when_feasible) ... ok
+test_parse_missing_asks_clarification (test_agent.AgentTests.test_parse_missing_asks_clarification) ... ok
+test_parse_variants (test_agent.AgentTests.test_parse_variants) ... ok
+test_peak_season_costs_more (test_agent.AgentTests.test_peak_season_costs_more) ... ok
+test_pricing_symmetric (test_agent.AgentTests.test_pricing_symmetric) ... ok
+test_raw_query_incomplete_raises (test_agent.AgentTests.test_raw_query_incomplete_raises) ... ok
+test_restricted_has_no_nearest_miss (test_agent.AgentTests.test_restricted_has_no_nearest_miss) ... ok
+test_seasonal_none_in_calm (test_agent.AgentTests.test_seasonal_none_in_calm) ... ok
+test_selected_never_violates (test_agent.AgentTests.test_selected_never_violates) ... ok
+test_trace_has_three_tool_cycles (test_agent.AgentTests.test_trace_has_three_tool_cycles) ... ok
+test_weather_changes_eta (test_agent.AgentTests.test_weather_changes_eta) ... ok
+test_archive_open_and_delete (test_browser.BrowserTests.test_archive_open_and_delete) ... 127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:30] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /archive HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /style.css HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /js/archive.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /js/common.js HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /js/motion.js HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /assets/bg-archive.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /assets/grain.png HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:33] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "DELETE /api/history/7e1a1507-462f-40df-b37c-b24fc5c6824a HTTP/1.1" 200 -
+ok
+test_compare_what_if_changes_answer_and_never_saves (test_browser.BrowserTests.test_compare_what_if_changes_answer_and_never_saves) ... 127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /compare?origin=dubai&destination=rotterdam HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /js/compare.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /assets/bg-compare.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:35] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "POST /api/ship HTTP/1.1" 200 -
+ok
+test_controls_have_accessible_names (test_browser.BrowserTests.test_controls_have_accessible_names) ... 127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:36] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /compare HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /js/compare.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /assets/bg-compare.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:37] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /archive HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /js/archive.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /assets/bg-archive.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:38] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /api/history HTTP/1.1" 200 -
+ok
+test_every_page_loads_clean (test_browser.BrowserTests.test_every_page_loads_clean) ... 127.0.0.1 - - [14/Dec/2026 09:03:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /home.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /js/home.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /assets/scene-back.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:39] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:40] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:46] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:47] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /compare HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /js/compare.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /assets/bg-compare.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:51] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /archive HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /js/archive.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /assets/bg-archive.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:03:55] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /how-it-works HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /how.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /js/how.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /api/meta HTTP/1.1" 200 -
+ok
+test_home_hero_is_alive (test_browser.BrowserTests.test_home_hero_is_alive) ... 127.0.0.1 - - [14/Dec/2026 09:04:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /home.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /js/home.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/scene-back.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:08] "POST /api/ship HTTP/1.1" 200 -
+ok
+test_home_parallax_and_header_state (test_browser.BrowserTests.test_home_parallax_and_header_state) ... 127.0.0.1 - - [14/Dec/2026 09:04:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /home.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /js/home.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/scene-back.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:09] "POST /api/ship HTTP/1.1" 200 -
+ok
+test_home_trace_streams_when_scrolled_into_view (test_browser.BrowserTests.test_home_trace_streams_when_scrolled_into_view) ... 127.0.0.1 - - [14/Dec/2026 09:04:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /home.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /js/home.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /assets/scene-back.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:14] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:15] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:15] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:15] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:15] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:15] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:15] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:15] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:15] "GET /api/meta HTTP/1.1" 200 -
+ok
+test_how_page_has_the_orbit_and_sources (test_browser.BrowserTests.test_how_page_has_the_orbit_and_sources) ... 127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /how-it-works HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /how.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /js/how.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:19] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:20] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:20] "GET /api/meta HTTP/1.1" 200 -
+ok
+test_mobile_has_no_horizontal_overflow_and_readable_nav (test_browser.BrowserTests.test_mobile_has_no_horizontal_overflow_and_readable_nav) ... 127.0.0.1 - - [14/Dec/2026 09:04:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:23] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:23] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:23] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:23] "GET /home.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:23] "GET /js/home.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:23] "GET /assets/scene-back.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:23] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:24] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:29] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /compare HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /js/compare.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /assets/bg-compare.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:33] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /archive HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /js/archive.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /assets/bg-archive.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:36] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /how-it-works HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /how.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /js/how.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:39] "GET /api/meta HTTP/1.1" 200 -
+ok
+test_nearest_miss_and_apply (test_browser.BrowserTests.test_nearest_miss_and_apply) ... 127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:43] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:46] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "POST /api/ship HTTP/1.1" 200 -
+ok
+test_planner_full_flow (test_browser.BrowserTests.test_planner_full_flow) ... 127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:49] "POST /api/parse HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:49] "POST /api/parse HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:50] "POST /api/ship HTTP/1.1" 200 -
+ok
+test_reduced_motion_is_static_and_complete (test_browser.BrowserTests.test_reduced_motion_is_static_and_complete) ... 127.0.0.1 - - [14/Dec/2026 09:04:52] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /home.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /js/home.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/scene-back.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:52] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /style.css HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /assets/grain.png HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /js/common.js HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /js/motion.js HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:53] "POST /api/ship HTTP/1.1" 200 -
+ok
+test_text_contrast_on_key_surfaces (test_browser.BrowserTests.test_text_contrast_on_key_surfaces) ... ok
+test_export_all_contains_full_plans_even_though_the_list_is_summarised (test_browser.ReviewRegressionBrowserTests.test_export_all_contains_full_plans_even_though_the_list_is_summarised) ... 127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:54] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /archive HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /style.css HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /js/archive.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /js/common.js HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /js/motion.js HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /assets/bg-archive.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /assets/grain.png HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:57] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /api/history?full=1 HTTP/1.1" 200 -
+/home/claude/Shipment-Agent-2.1/tests/test_browser.py:160: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/playwright-artifacts-FykSNU/0af21b8d-e601-4e3b-9920-4e9cc44aea37' mode='r' encoding='utf-8'>
+  import json; rows = json.load(open(d.value.path())); self.assertIn('agent_trace', rows[0]['result'])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_heading_levels_never_skip (test_browser.ReviewRegressionBrowserTests.test_heading_levels_never_skip) ... 127.0.0.1 - - [14/Dec/2026 09:04:59] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /home.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /js/home.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /assets/scene-back.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:04:59] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:00] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:00] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:00] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:00] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:00] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:00] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:00] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:00] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:06] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:07] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /compare HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /js/compare.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /assets/bg-compare.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:11] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /archive HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /js/archive.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /assets/bg-archive.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:15] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /how-it-works HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /how.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /js/how.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:21] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+ok
+test_keyboard_focus_ring_is_visible_on_light_surfaces (test_browser.ReviewRegressionBrowserTests.test_keyboard_focus_ring_is_visible_on_light_surfaces) ... 127.0.0.1 - - [14/Dec/2026 09:05:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /home.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /js/home.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/scene-back.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:30] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /how-it-works HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /how.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /js/how.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /assets/dust.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:31] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:32] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:32] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:32] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:32] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:32] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:33] "GET /api/catalog HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "POST /api/ship HTTP/1.1" 200 -
+ok
+test_two_quick_chart_plots_never_stack_routes (test_browser.ReviewRegressionBrowserTests.test_two_quick_chart_plots_never_stack_routes) ... 127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /planner HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /assets/fonts/unbounded-latin-900-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /assets/fonts/instrument-serif-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /js/planner.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /assets/bg-planner.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /assets/grain.png HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /assets/fonts/ibm-plex-mono-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /assets/fonts/instrument-serif-latin-400-italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /assets/fonts/unbounded-latin-600-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /assets/fonts/ibm-plex-mono-latin-500-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /js/common.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /js/motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /api/cities HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /assets/chart-land.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:36] "GET /api/catalog HTTP/1.1" 200 -
+ok
+test_boundary (test_engine.EngineTests.test_boundary) ... ok
+test_breakdown (test_engine.EngineTests.test_breakdown) ... ok
+test_invalid_city (test_engine.EngineTests.test_invalid_city) ... ok
+test_invariant (test_engine.EngineTests.test_invariant) ... ok
+test_nan (test_engine.EngineTests.test_nan) ... ok
+test_negative (test_engine.EngineTests.test_negative) ... ok
+test_no_route (test_engine.EngineTests.test_no_route) ... ok
+test_parse (test_engine.EngineTests.test_parse) ... ok
+test_restricted (test_engine.EngineTests.test_restricted) ... ok
+test_reverse (test_engine.EngineTests.test_reverse) ... ok
+test_risk_flags_name_their_source (test_engine.EngineTests.test_risk_flags_name_their_source) ... ok
+test_road (test_engine.EngineTests.test_road) ... ok
+test_road_india (test_engine.EngineTests.test_road_india) ... ok
+test_select (test_engine.EngineTests.test_select) ... ok
+test_volume (test_engine.EngineTests.test_volume) ... ok
+test_class_names_do_not_collide_between_layout_and_behaviour (test_frontend.FrontendTests.test_class_names_do_not_collide_between_layout_and_behaviour) ... ok
+test_csp_clean (test_frontend.FrontendTests.test_csp_clean) ... ok
+test_css_asset_urls_exist (test_frontend.FrontendTests.test_css_asset_urls_exist) ... ok
+test_every_bundled_font_family_has_a_licence (test_frontend.FrontendTests.test_every_bundled_font_family_has_a_licence) ... ok
+test_every_id_used_by_scripts_exists (test_frontend.FrontendTests.test_every_id_used_by_scripts_exists) ... ok
+test_five_pages_exist (test_frontend.FrontendTests.test_five_pages_exist) ... ok
+test_local_references_resolve (test_frontend.FrontendTests.test_local_references_resolve) ... ok
+test_motion_respects_reduced_preference (test_frontend.FrontendTests.test_motion_respects_reduced_preference) ... ok
+test_no_external_hosts (test_frontend.FrontendTests.test_no_external_hosts) ... ok
+test_one_h1_unique_ids_and_labelled_images (test_frontend.FrontendTests.test_one_h1_unique_ids_and_labelled_images) ... ok
+test_page_transitions_declared (test_frontend.FrontendTests.test_page_transitions_declared) ... ok
+test_scene_assets_are_self_contained (test_frontend.FrontendTests.test_scene_assets_are_self_contained) ... ok
+test_health (test_http.HTTPTests.test_health) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /api/health HTTP/1.1" 200 -
+ok
+test_history_get_and_delete (test_http.HTTPTests.test_history_get_and_delete) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /api/history/d97e9296-163a-4319-be0c-2f715f77f664 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:38] "DELETE /api/history/d97e9296-163a-4319-be0c-2f715f77f664 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /api/history/d97e9296-163a-4319-be0c-2f715f77f664 HTTP/1.1" 404 -
+ok
+test_invalid (test_http.HTTPTests.test_invalid) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "POST /api/ship HTTP/1.1" 422 -
+ok
+test_meta_and_catalog (test_http.HTTPTests.test_meta_and_catalog) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /api/meta HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /api/catalog HTTP/1.1" 200 -
+ok
+test_missing (test_http.HTTPTests.test_missing) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /missing HTTP/1.1" 404 -
+ok
+test_page (test_http.HTTPTests.test_page) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "GET / HTTP/1.1" 200 -
+ok
+test_parse (test_http.HTTPTests.test_parse) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "POST /api/parse HTTP/1.1" 200 -
+ok
+test_plan_history (test_http.HTTPTests.test_plan_history) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "POST /api/ship HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /api/history HTTP/1.1" 200 -
+ok
+test_ship_includes_trace (test_http.HTTPTests.test_ship_includes_trace) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "POST /api/ship HTTP/1.1" 200 -
+ok
+test_static_traversal_blocked (test_http.HTTPTests.test_static_traversal_blocked) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /../backend/server.py HTTP/1.1" 404 -
+127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /..%2fbackend/server.py HTTP/1.1" 404 -
+127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /%2e%2e/backend/engine.py HTTP/1.1" 404 -
+ok
+test_full_history_is_still_available_for_export (test_review_regressions.HistoryTests.test_full_history_is_still_available_for_export) ... 127.0.0.1 - - [14/Dec/2026 09:05:38] "GET /api/history?full=1 HTTP/1.1" 200 -
+ok
+test_history_is_summarised_and_not_capped_at_100 (test_review_regressions.HistoryTests.test_history_is_summarised_and_not_capped_at_100) ... 127.0.0.1 - - [14/Dec/2026 09:05:39] "GET /api/history HTTP/1.1" 200 -
+ok
+test_single_plan_stays_complete (test_review_regressions.HistoryTests.test_single_plan_stays_complete) ... 127.0.0.1 - - [14/Dec/2026 09:05:39] "GET /api/history/seed0 HTTP/1.1" 200 -
+ok
+test_a_dead_network_is_tried_once_then_skipped (test_review_regressions.LiveWeatherResilienceTests.test_a_dead_network_is_tried_once_then_skipped) ... ok
+test_circuit_closes_again_after_the_cool_down (test_review_regressions.LiveWeatherResilienceTests.test_circuit_closes_again_after_the_cool_down) ... ok
+test_hyphenated_and_week_deadlines (test_review_regressions.ParserTests.test_hyphenated_and_week_deadlines) ... ok
+test_plural_and_alternative_weight_units (test_review_regressions.ParserTests.test_plural_and_alternative_weight_units) ... ok
+test_csp_blocks_base_tag_forms_and_plugins_and_referrer_leaks (test_review_regressions.SecurityTests.test_csp_blocks_base_tag_forms_and_plugins_and_referrer_leaks) ... 127.0.0.1 - - [14/Dec/2026 09:05:39] "GET / HTTP/1.1" 200 -
+ok
+test_foreign_host_header_is_rejected (test_review_regressions.SecurityTests.test_foreign_host_header_is_rejected) ... 127.0.0.1 - - [14/Dec/2026 09:05:39] "GET /api/history HTTP/1.1" 403 -
+127.0.0.1 - - [14/Dec/2026 09:05:39] "GET / HTTP/1.1" 403 -
+127.0.0.1 - - [14/Dec/2026 09:05:39] "GET /api/meta HTTP/1.1" 403 -
+127.0.0.1 - - [14/Dec/2026 09:05:39] "DELETE /api/history/x HTTP/1.1" 403 -
+ok
+test_local_host_names_still_work (test_review_regressions.SecurityTests.test_local_host_names_still_work) ... 127.0.0.1 - - [14/Dec/2026 09:05:39] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:39] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:39] "GET /api/health HTTP/1.1" 200 -
+ok
+test_api_responses_are_never_cached (test_review_regressions.StaticCachingTests.test_api_responses_are_never_cached) ... 127.0.0.1 - - [14/Dec/2026 09:05:40] "GET /api/meta HTTP/1.1" 200 -
+ok
+test_static_files_revalidate_with_etag_and_return_304 (test_review_regressions.StaticCachingTests.test_static_files_revalidate_with_etag_and_return_304) ... 127.0.0.1 - - [14/Dec/2026 09:05:40] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 09:05:40] "GET /assets/scene-front.svg HTTP/1.1" 304 -
+127.0.0.1 - - [14/Dec/2026 09:05:40] "GET /assets/scene-front.svg HTTP/1.1" 200 -
+ok
+test_unwritable_database_gives_a_clean_500_not_a_dropped_connection (test_review_regressions.StorageFailureTests.test_unwritable_database_gives_a_clean_500_not_a_dropped_connection) ... 127.0.0.1 - - [14/Dec/2026 09:05:40] "POST /api/ship HTTP/1.1" 500 -
+ok
+test_all_port_pairs_reachable (test_seagraph.SeaGraphTests.test_all_port_pairs_reachable) ... ok
+test_close_to_published_distances (test_seagraph.SeaGraphTests.test_close_to_published_distances) ... ok
+test_edges_reference_known_hubs_and_have_no_dead_ends (test_seagraph.SeaGraphTests.test_edges_reference_known_hubs_and_have_no_dead_ends) ... ok
+test_engine_exposes_path_for_sea_only (test_seagraph.SeaGraphTests.test_engine_exposes_path_for_sea_only) ... ok
+test_every_port_has_a_hub_and_every_hub_exists (test_seagraph.SeaGraphTests.test_every_port_has_a_hub_and_every_hub_exists) ... ok
+test_inland_has_no_sea_route (test_seagraph.SeaGraphTests.test_inland_has_no_sea_route) ... ok
+test_path_starts_and_ends_at_cities (test_seagraph.SeaGraphTests.test_path_starts_and_ends_at_cities) ... ok
+test_suez_vs_cape_is_modelled (test_seagraph.SeaGraphTests.test_suez_vs_cape_is_modelled) ... ok
+test_symmetric (test_seagraph.SeaGraphTests.test_symmetric) ... ok
+
+----------------------------------------------------------------------
+Ran 94 tests in 131.377s
+
+OK
