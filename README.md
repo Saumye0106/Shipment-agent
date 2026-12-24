@@ -1,5 +1,8 @@
 # Shipment Agent 3.1
 
+[![Checks](https://github.com/Saumye0106/Shipment-agent/actions/workflows/test.yml/badge.svg)](https://github.com/Saumye0106/Shipment-agent/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blueviolet.svg)](LICENSE.md)
+
 A local, free freight-planning agent with a cinematic interface. Describe a shipment; it compares air, sea and road, checks weather and port delays, and shows every step of its reasoning. Five pages, a 3D-perspective harbour scene, a tool-using backend and 94 automated tests.
 
 Python 3.10+ and a modern browser are all you need. No API keys, accounts or paid services, and no build step.
@@ -33,7 +36,7 @@ Letter-by-letter headline rise, staggered blur-in reveals, depth parallax on the
 ## Tests
 
 ```sh
-python -m unittest discover -s tests -v                       # 77 fast tests, no extra installs
+python -m unittest discover -s tests -v                       # 94 fast tests, no extra installs
 pip install -r requirements-dev.txt && playwright install chromium
 python -m unittest tests.test_browser -v                      # 17 real-browser end-to-end tests (about 2 minutes)
 ```
@@ -59,3 +62,7 @@ Planning estimates, not quotes. Rates, congestion and offline weather are models
 ## More
 
 `docs/REVIEW.md` (the code review: findings, fixes, evidence), `docs/proposed-cleanup.patch` (dead code, not applied), `docs/ACTION-PLAN.md` (status, next steps, quality gates, risks), `docs/design-v3.md`, `docs/Original-PDR.docx`.
+
+## Licence
+
+MIT — see [LICENSE.md](LICENSE.md). Bundled fonts are under the SIL Open Font Licence 1.1; Open-Meteo is CC BY 4.0 (non-commercial) when live mode is on.

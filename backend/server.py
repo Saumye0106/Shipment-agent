@@ -1,5 +1,6 @@
 """Local-only HTTP service; standard library, no API keys or packages required."""
 import json, os, sqlite3, uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -17,9 +18,35 @@ LOCAL_HOSTS = {'localhost', '127.0.0.1', '[::1]'}   # anything else means DNS re
 HISTORY_LIMIT = 500
 
 
+def _init_db():
+    """Create the DB schema once at startup. Safe to call repeatedly (IF NOT EXISTS)."""
+    DB.parent.mkdir(parents=True, exist_ok=True)
+    c = sqlite3.connect(DB)
+    try:
+        c.execute('CREATE TABLE IF NOT EXISTS plans (id TEXT PRIMARY KEY, created TEXT, result TEXT)')
+        c.commit()
+    finally:
+        c.close()
+
+
+@contextmanager
 def connect():
-    DB.parent.mkdir(parents=True, exist_ok=True); c = sqlite3.connect(DB)
-    c.execute('CREATE TABLE IF NOT EXISTS plans (id TEXT PRIMARY KEY, created TEXT, result TEXT)'); return c
+    """Yield an open SQLite connection and guarantee it is closed on exit.
+
+    `sqlite3` as a context manager only wraps the transaction (commit/rollback),
+    it does NOT close the connection — leaving it open leaks a file descriptor per
+    request.  This wrapper adds the missing close() in a finally block.
+    """
+    DB.parent.mkdir(parents=True, exist_ok=True)
+    c = sqlite3.connect(DB)
+    try:
+        yield c
+        c.commit()
+    except Exception:
+        c.rollback()
+        raise
+    finally:
+        c.close()
 
 
 def summary(result):
@@ -48,9 +75,14 @@ class Handler(BaseHTTPRequestHandler):
         if '.' not in rel.rsplit('/', 1)[-1]: rel += '.html'          # /planner -> planner.html
         target = (FRONT / rel).resolve()
         if FRONT.resolve() not in target.parents or not target.is_file(): return self.send(404, {'error': 'Not found'})
-        st = target.stat(); etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}"'      # revalidate every time, but skip the body when unchanged
+        st = target.stat(); etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}"'
         if self.headers.get('If-None-Match') == etag:
-            self.send_response(304); self.send_header('ETag', etag); self.send_header('Cache-Control', 'no-cache'); self.end_headers(); return
+            self.send_response(304)
+            self.send_header('ETag', etag)
+            self.send_header('Cache-Control', 'no-cache')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return
         self.send(200, target.read_bytes(), MIME.get(target.suffix, 'application/octet-stream'), cache='no-cache', etag=etag)
 
     def do_GET(self): self.guard(self._get)
@@ -92,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(n))
             if not isinstance(data, dict): raise ValueError('Expected JSON object')
             if path == '/api/parse': return self.send(200, parse(data.get('raw_query')))
-            save = data.pop('save', True)                      # what-if calls pass save:false
+            save = data.pop('save', True)
             result = evaluate(data)
             if save is False: return self.send(200, {'id': None, **result})
             ident = str(uuid.uuid4()); now = datetime.now(timezone.utc).isoformat()
@@ -103,5 +135,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
+    _init_db()
     port = int(os.environ.get('PORT', '8000')); print(f'Shipment Agent {VERSION}: http://127.0.0.1:{port}', flush=True)
     ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()

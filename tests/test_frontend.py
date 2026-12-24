@@ -57,7 +57,12 @@ class FrontendTests(unittest.TestCase):
             self.assertEqual(sorted(i for i in used - ids if i not in dynamic), [], f'{js}.js uses ids missing from {page}.html')
 
     def test_no_external_hosts(self):
-        for f in list(FRONT.rglob('*.html')) + list(FRONT.rglob('*.css')) + list(FRONT.rglob('*.js')):
+        # Only scan the files the backend actually serves (frontend/*.html, *.css, js/*.js).
+        # frontend/src/ is a React scaffold that is never served; excluding it avoids false positives.
+        served_css = list(FRONT.glob('*.css'))
+        served_js  = list((FRONT / 'js').glob('*.js'))
+        served_html = list(FRONT.glob('*.html'))
+        for f in served_html + served_css + served_js:
             hosts = re.findall(r'(?:src|href|url)\(?=?["\']?(https?://[^"\')\s]+)', f.read_text())
             self.assertEqual([h for h in hosts if 'open-meteo.com/"' not in h and h != 'https://open-meteo.com/'], [], f.name)
 

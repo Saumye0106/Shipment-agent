@@ -7,18 +7,34 @@ from .catalog import CITIES, MODES
 from .seagraph import sea_route
 from .tools import Toolbox, money, pricing_tool, WEATHER_DELAY
 
-_DEFAULT_TOOLBOX = None
+# Initialised once at import time; avoids a lazy-init race in ThreadingHTTPServer.
+_DEFAULT_TOOLBOX: Toolbox = Toolbox()
+
 REQUIRED = {'origin': 'origin city', 'destination': 'destination city', 'weight_kg': 'weight (e.g. 500 kg)',
             'budget_usd': 'budget (e.g. $4000)', 'deadline_days': 'deadline (e.g. within 30 days)'}
 RISK_PENALTY = {'low': 0, 'medium': .1, 'high': .3}
 
+# Regex compiled once: city-name alternation sorted longest-first so "hong kong" beats "hong".
+_CITY_NAMES_RE = re.compile(
+    r'\b(?:from\s+)?(' + '|'.join(map(re.escape, sorted(CITIES, key=len, reverse=True))) + r')'
+    r'\s*(?:to|→|->)\s*'
+    r'(' + '|'.join(map(re.escape, sorted(CITIES, key=len, reverse=True))) + r')\b'
+)
 
-def distance(a, b):
+# Great-circle distances between every city pair, pre-computed at import time.
+def _gc(a, b):
     p, q = CITIES[a], CITIES[b]
     lat, lon, lat2, lon2 = map(radians, (p.lat, p.lon, q.lat, q.lon))
     h = sin((lat2 - lat) / 2) ** 2 + cos(lat) * cos(lat2) * sin((lon2 - lon) / 2) ** 2
     return 6371 * 2 * asin(sqrt(min(1, h)))
 
+_DIST_CACHE: dict[tuple[str, str], float] = {}
+
+def distance(a, b):
+    key = (a, b) if a < b else (b, a)
+    if key not in _DIST_CACHE:
+        _DIST_CACHE[key] = _gc(*key)
+    return _DIST_CACHE[key]
 
 COORDS = {n: (p.lat, p.lon) for n, p in CITIES.items()}
 
@@ -31,8 +47,8 @@ def sea_leg(a, b, fallback):
 
 def parse(text):
     if not isinstance(text, str) or len(text) > 2000: raise ValueError('Enter a request of at most 2000 characters.')
-    text = text.lower(); names = '|'.join(map(re.escape, sorted(CITIES, key=len, reverse=True)))
-    lane = re.search(r'\b(?:from\s+)?(' + names + r')\s*(?:to|→|->)\s*(' + names + r')\b', text)
+    text = text.lower()
+    lane = _CITY_NAMES_RE.search(text)
     def number(pattern):
         m = re.search(pattern, text); return float(m[1].replace(',', '')) if m else None
     weight = number(r'(-?\d[\d,]*(?:\.\d+)?)\s*(?:kgs?|kilos?|kilograms?)\b')
@@ -60,14 +76,13 @@ def _gap_text(gap, total, budget, deadline):
 
 
 def evaluate(data, toolbox=None):
-    global _DEFAULT_TOOLBOX
     if not isinstance(data, dict): raise ValueError('Expected a JSON object.')
     if 'raw_query' in data:
         parsed = parse(data['raw_query'])
         if parsed['missing']: raise ValueError(parsed['clarification'])
         data = parsed
     if toolbox is None:
-        _DEFAULT_TOOLBOX = _DEFAULT_TOOLBOX or Toolbox(); toolbox = _DEFAULT_TOOLBOX
+        toolbox = _DEFAULT_TOOLBOX
     a = str(data.get('origin', '')).strip().lower(); b = str(data.get('destination', '')).strip().lower()
     if a not in CITIES or b not in CITIES or a == b: raise ValueError('Select two distinct supported cities.')
     def positive(key, maximum, optional=False):

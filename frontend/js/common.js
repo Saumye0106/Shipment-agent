@@ -7,8 +7,8 @@ export const title = s => String(s).replace(/\b\w/g, c => c.toUpperCase());
 export const usd = x => x == null ? 'n/a' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(x);
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-export async function api(path, data, method) {
-  const opt = data === undefined ? { method: method || 'GET' } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
+export async function api(path, data, method, signal) {
+  const opt = data === undefined ? { method: method || 'GET', signal } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal };
   const res = await fetch('/api/' + path, opt);
   const body = await res.json();
   if (!res.ok) throw new Error(body.error || 'Request failed');

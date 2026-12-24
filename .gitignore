@@ -1,4 +1,43 @@
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── Runtime data ──────────────────────────────────────────────────────────────
 data/
+*.db
+*.db-shm
+*.db-wal
+
+# ── Secrets and environment ───────────────────────────────────────────────────
 .env
+.env.*
+!.env.example
+
+# ── Node / frontend scaffold ──────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# ── Dead-code / legacy directories ───────────────────────────────────────────
+# api-integrations/ was an earlier LangChain prototype that imports httpx
+# (not installed) and is never imported by the backend.  Hidden from GitHub
+# so it does not confuse contributors; kept locally for reference.
+api-integrations/
+
+# ── Editor and OS artefacts ───────────────────────────────────────────────────
+.kiro
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Test / coverage artefacts ────────────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/

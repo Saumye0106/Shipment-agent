@@ -47,6 +47,10 @@ GRAPH = {h: {} for h in HUBS}
 for e in EDGES:
     a, b = e.split('-'); d = _km(HUBS[a], HUBS[b]); GRAPH[a][b] = d; GRAPH[b][a] = d
 
+# Validate at import time: a misspelled hub in EDGES would silently disconnect routes.
+assert all(a in HUBS and b in HUBS for e in EDGES for a, b in [e.split('-')]), \
+    "seagraph: EDGES references an unknown hub — check for typos"
+
 
 def sea_route(origin, destination, coords):
     """Return (km, [(lat, lon), ...]) between two port cities, or None if either has no sea access.

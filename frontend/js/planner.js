@@ -8,6 +8,11 @@ const status = msg => { $('#status').textContent = msg; };
 const SLICES = { cost: ['freight', 'fuel_surcharge', 'handling', 'insurance_allowance'], eta: ['transit', 'handling_buffer', 'congestion', 'weather'] };
 const plotOpts = (r, sel) => r.alternatives.filter(o => !o.blocked).map(o => ({ mode: o.mode, path: o.path, selected: sel && o.mode === sel.mode }));
 
+// AbortController for in-flight /api/ship requests.
+// If the user submits while one is already running, the previous fetch is
+// cancelled so it cannot race the new one or write a stale result to the DB.
+let _shipAbort = null;
+
 function stack(parts, keys, unit) {
   const total = keys.reduce((s, k) => s + (parts[k] || 0), 0) || 1, bar = el('div', { class: 'stack', role: 'img', 'aria-label': keys.map(k => `${k.replaceAll('_', ' ')} ${parts[k]}`).join(', ') });
   for (const k of keys) { const i = el('i'); i.style.setProperty('--w', '0%'); bar.append(i); requestAnimationFrame(() => requestAnimationFrame(() => i.style.setProperty('--w', (100 * (parts[k] || 0) / total).toFixed(1) + '%'))); }
@@ -48,7 +53,21 @@ async function render(r, { stream = true } = {}) {
   chart.plot(r.request.origin, r.request.destination, plotOpts(r, sel), { animate: stream });
   await streamTrace(list, r.agent_trace, { speed: 170, signal }); if (my === runId) list.classList.remove('cursor'); skip.remove();
 }
-const read = () => Object.fromEntries(F.map(f => [f, NUM.has(f) ? ($('#' + f).value === '' ? null : Number($('#' + f).value)) : $('#' + f).value]).filter(([f, v]) => f !== 'ship_month' || v != null));
+const read = () => {
+  const out = {};
+  for (const f of F) {
+    if (NUM.has(f)) {
+      const raw = $('#' + f).value;
+      // Guard: empty string → null; avoids Number('') === 0 which the backend rejects
+      out[f] = raw === '' ? null : Number(raw);
+    } else {
+      out[f] = $('#' + f).value;
+    }
+  }
+  // Drop ship_month only when it is genuinely absent (null), not when it is 0
+  if (out.ship_month == null) delete out.ship_month;
+  return out;
+};
 const fill = r => { for (const f of F) if (r[f] !== undefined) $('#' + f).value = r[f] ?? ''; };
 
 $('#parse').addEventListener('click', async () => {
@@ -61,9 +80,20 @@ $('#parse').addEventListener('click', async () => {
   } catch (e) { status(e.message); }
 });
 $('#plan').addEventListener('submit', async e => {
-  e.preventDefault(); $('#submit').disabled = true; status('Evaluating…');
-  try { const r = await api('ship', read()); history.replaceState(null, '', '/planner?id=' + r.id); await render(r); status('Saved to your archive.'); }
-  catch (err) { status(err.message); } finally { $('#submit').disabled = false; }
+  e.preventDefault();
+  // Cancel any previous in-flight request before starting a new one.
+  if (_shipAbort) { _shipAbort.abort(); }
+  _shipAbort = new AbortController();
+  const signal = _shipAbort.signal;
+  $('#submit').disabled = true; status('Evaluating…');
+  try {
+    const r = await api('ship', read(), undefined, signal);
+    if (signal.aborted) return;                       // a newer submit overtook us
+    history.replaceState(null, '', '/planner?id=' + r.id); await render(r); status('Saved to your archive.');
+  } catch (err) {
+    if (err.name === 'AbortError') return;            // silently ignore cancelled requests
+    status(err.message);
+  } finally { $('#submit').disabled = false; }
 });
 $('#export').addEventListener('click', () => {
   if (!current) return; const url = URL.createObjectURL(new Blob([JSON.stringify(current, null, 2)], { type: 'application/json' }));

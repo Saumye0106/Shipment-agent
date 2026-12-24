@@ -1,72 +1,35 @@
 version: "3.9"
 
-# ─── Shipment Agent — Full Stack ─────────────────────────────────────────────
-# Usage:  docker-compose up --build
+# ─── Shipment Agent 3.1 ───────────────────────────────────────────────────────
+# The backend is a zero-dependency Python stdlib HTTP server.
+# No FastAPI, no Redis, no Node build step required.
 #
-# Services:
-#   backend   FastAPI + LangChain agent  → http://localhost:8000
-#   frontend  React + Vite               → http://localhost:3000
-#   redis     API response caching       → localhost:6379
+# Usage:  docker-compose up --build
+#         then open http://localhost:8000
 # ─────────────────────────────────────────────────────────────────────────────
 
 services:
-
-  # ── Redis cache (optional; backend falls back gracefully if unavailable) ───
-  redis:
-    image: redis:7-alpine
-    restart: unless-stopped
-    ports:
-      - "6379:6379"
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - app-net
-
-  # ── FastAPI backend ─────────────────────────────────────────────────────────
   backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    restart: unless-stopped
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+      - shipment-data:/app/data
+    command: python -m backend.server
     ports:
       - "8000:8000"
-    env_file:
-      - .env
     environment:
-      - REDIS_URL=redis://redis:6379
-      - PYTHONUNBUFFERED=1
-    depends_on:
-      redis:
-        condition: service_healthy
+      - PORT=8000
+      # Set to 1 to enable live Open-Meteo weather (free, no key, CC BY 4.0):
+      - SHIPMENT_LIVE=0
+      - SHIPMENT_DB=/app/data/shipments.db
+    restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
       interval: 15s
       timeout: 5s
       retries: 5
-      start_period: 10s
-    networks:
-      - app-net
+      start_period: 5s
 
-  # ── React frontend ──────────────────────────────────────────────────────────
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    ports:
-      - "3000:80"
-    environment:
-      # Runtime env var for the nginx-served build
-      - VITE_API_URL=http://backend:8000
-    depends_on:
-      backend:
-        condition: service_healthy
-    networks:
-      - app-net
-
-networks:
-  app-net:
-    driver: bridge
+volumes:
+  shipment-data:
