@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from .engine import evaluate, parse
 from .catalog import CITIES
 
-VERSION = '3.1'
+VERSION = '3.2'
 ROOT = Path(__file__).resolve().parents[1]; FRONT = ROOT / 'frontend'
 DB = Path(os.environ.get('SHIPMENT_DB', str(ROOT / 'data' / 'shipments.db')))
 MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',

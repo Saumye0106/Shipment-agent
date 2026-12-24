@@ -18,12 +18,34 @@ function stack(parts, keys, unit) {
   for (const k of keys) { const i = el('i'); i.style.setProperty('--w', '0%'); bar.append(i); requestAnimationFrame(() => requestAnimationFrame(() => i.style.setProperty('--w', (100 * (parts[k] || 0) / total).toFixed(1) + '%'))); }
   return [bar, el('div', { class: 'legend' }, keys.map(k => el('span', { text: `${k.replaceAll('_', ' ')} ${unit === '$' ? usd(parts[k]) : parts[k] + ' d'}` })))];
 }
+
+// Task 6: render a horizontal leg timeline
+function renderLegTimeline(legs) {
+  if (!legs || !legs.length) return null;
+  const total = legs.reduce((s, l) => s + (l.eta_days || 0), 0) || 1;
+  const wrap = el('div', { class: 'leg-timeline', role: 'img', 'aria-label': 'Route leg breakdown: ' + legs.map(l => `${l.mode} ${l.eta_days}d`).join(', ') });
+  for (const leg of legs) {
+    const seg = el('div', { class: `leg-seg leg-${leg.mode}` });
+    seg.style.setProperty('--w', '0%');
+    const lbl = el('span', { class: 'leg-label', text: `${leg.mode}: ${title(leg.origin)} → ${title(leg.destination)}, ${leg.eta_days}d, ${usd(leg.cost_usd)}` });
+    seg.append(lbl);
+    wrap.append(seg);
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      seg.style.setProperty('--w', (100 * (leg.eta_days || 0) / total).toFixed(1) + '%')
+    ));
+  }
+  return wrap;
+}
+
 function modeCard(o, selected) {
   const card = el('article', { class: `mode${selected ? ' sel' : ''}${o.blocked ? ' off' : ''}` });
   card.append(el('header', {}, el('h3', { text: o.mode }), el('span', { class: `tag ${o.feasible ? 'ok' : 'bad'}`, text: selected ? 'selected' : o.feasible ? 'feasible' : o.blocked ? 'not available' : 'misses limits' })));
   if (o.blocked) { card.append(el('p', { class: 'small', text: o.violations.join('. ') + '.' })); return card; }
+  // Use dynamic breakdown keys — intermodal uses different keys than air/sea/road
+  const costKeys = o.mode === 'intermodal' ? Object.keys(o.cost_breakdown) : SLICES.cost;
+  const etaKeys  = o.mode === 'intermodal' ? Object.keys(o.eta_breakdown)  : SLICES.eta;
   card.append(el('div', { class: 'readouts' }, el('div', {}, 'Cost', el('b', { text: usd(o.cost_usd) })), el('div', {}, 'Transit', el('b', { text: o.eta_days + ' d' })), el('div', {}, 'CO₂e', el('b', { text: o.emissions_kg_co2e + ' kg' }))),
-    ...stack(o.cost_breakdown, SLICES.cost, '$'), ...stack(o.eta_breakdown, SLICES.eta, 'd'),
+    ...stack(o.cost_breakdown, costKeys, '$'), ...stack(o.eta_breakdown, etaKeys, 'd'),
     el('p', { class: 'small' }, el('span', { class: `tag ${o.risk.weather.level}`, text: `weather ${o.risk.weather.level}` }), ' ', o.risk.weather.reasons.join('; '), ' ', el('span', { text: `(${o.risk.weather.source})` })));
   if (o.violations.length) card.append(el('p', { class: 'small', text: `${o.violations.join(' and ')}: over budget by ${usd(o.gap.budget_over_usd)}, late by ${o.gap.deadline_over_days} days.` }));
   return card;
@@ -38,6 +60,12 @@ async function render(r, { stream = true } = {}) {
     dec.append(el('p', { class: 'big' }, title(sel.mode), cost), el('p', { text: r.reasoning }),
       el('div', { class: 'readouts' }, el('div', {}, 'Transit', days), el('div', {}, 'Distance', el('b', { text: sel.distance_km.toLocaleString() + ' km' })), el('div', {}, 'Data', el('b', { text: r.data_status === 'partial_live' ? 'part live' : 'modelled' }))));
     countTo(cost, sel.cost_usd, { dec: 2, prefix: '$', ms: 900 }); countTo(days, sel.eta_days, { dec: 1, suffix: ' days', ms: 900 }); setGhost(Math.round(sel.eta_days));
+    // Task 6: leg timeline under the decision heading
+    const selOpt = r.alternatives.find(o => o.mode === sel.mode);
+    if (selOpt && selOpt.legs && selOpt.legs.length) {
+      const timeline = renderLegTimeline(selOpt.legs);
+      if (timeline) dec.append(timeline);
+    }
   } else { dec.append(el('p', { class: 'big', text: 'No route fits' }), el('p', { text: r.reasoning })); setGhost('?'); }
   out.append(dec);
   if (r.nearest_miss) {

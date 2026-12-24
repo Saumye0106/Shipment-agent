@@ -91,3 +91,43 @@ class AgentTests(unittest.TestCase):
                 for obj in ('cost', 'speed', 'balanced'):
                     r = evaluate(dict(BASE, budget_usd=b, deadline_days=d, objective=obj), OFF)['selected_route']
                     if r: self.assertLessEqual(r['cost_usd'], b); self.assertLessEqual(r['eta_days'], d)
+
+    # ---- Task 8: port-specific congestion seasonality ----
+
+    def test_congestion_shanghai_feb_vs_may(self):
+        """Shanghai in Feb (CNY peak) should have higher sea dwell than May."""
+        cong_feb = Toolbox.congestion('shanghai', 'rotterdam', 'sea', 2)
+        cong_may = Toolbox.congestion('shanghai', 'rotterdam', 'sea', 5)
+        self.assertGreater(cong_feb['delay_days'], cong_may['delay_days'],
+                           'Shanghai Feb dwell should exceed May dwell (CNY surge)')
+
+    def test_congestion_la_oct_vs_april(self):
+        """LA in Oct (retail peak) should have higher sea dwell than April."""
+        cong_oct = Toolbox.congestion('dubai', 'los angeles', 'sea', 10)
+        cong_apr = Toolbox.congestion('dubai', 'los angeles', 'sea', 4)
+        self.assertGreater(cong_oct['delay_days'], cong_apr['delay_days'],
+                           'LA Oct dwell should exceed Apr dwell (retail peak)')
+
+    def test_congestion_seasonal_detail_key(self):
+        """congestion() result must always include 'seasonal_detail' key."""
+        for mode in ('sea', 'air', 'road'):
+            cong = Toolbox.congestion('shanghai', 'rotterdam', mode, 2)
+            self.assertIn('seasonal_detail', cong,
+                          f"'seasonal_detail' missing for mode={mode}")
+
+    def test_congestion_cross_border_road_unchanged(self):
+        """Existing cross-border road delay behaviour is preserved."""
+        self.assertEqual(Toolbox.congestion('delhi', 'mumbai', 'road', 5)['delay_days'], 0)
+        self.assertGreater(Toolbox.congestion('paris', 'berlin', 'road', 5)['delay_days'], 0)
+
+    # ---- Task 5: intermodal in agent trace ----
+
+    def test_intermodal_trace_steps_contain_leg_keyword(self):
+        """When intermodal is viable, trace steps should include 'leg' in action names."""
+        r = evaluate(dict(origin='delhi', destination='paris', weight_kg=500,
+                          budget_usd=500000, deadline_days=60), OFF)
+        imodal = next((o for o in r['alternatives'] if o['mode'] == 'intermodal'), None)
+        self.assertIsNotNone(imodal, 'intermodal option missing from alternatives')
+        if not imodal['blocked']:
+            leg_actions = [s['action'] for s in r['agent_trace'] if 'leg' in s['action'].lower()]
+            self.assertGreater(len(leg_actions), 0, 'No leg trace steps found')

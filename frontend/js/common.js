@@ -50,7 +50,7 @@ const W = 1000, LAT_MAX = 80, LAT_MIN = -58;
 const my = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * W / (2 * Math.PI);
 export const CH = my(LAT_MAX) - my(LAT_MIN);
 export const project = (lon, lat) => [(lon + 180) * W / 360, my(LAT_MAX) - my(Math.max(LAT_MIN, Math.min(LAT_MAX, lat)))];
-const BEND = { air: .26, sea: .09, road: .035 };
+const BEND = { air: .26, sea: .09, road: .035, intermodal: .12 };
 
 function polyPaths(latlons) {           // sea network path; unwrap longitude so Pacific routes cross the edge cleanly
   const pts = []; let prev = null;

@@ -22,15 +22,25 @@ function list() {
   if (!shown.length) { box.append(el('div', { class: 'empty' }, el('h3', { text: rows.length ? 'Nothing matches' : 'No plans yet' }), el('p', { text: rows.length ? 'Try a different filter.' : 'Evaluate a shipment in the planner and it will appear here.' }), rows.length ? null : el('a', { class: 'btn', href: '/planner', text: 'Open the planner' }))); return; }
   shown.forEach((r, i) => {
     const req = r.result.request, s = r.result.selected_route;
-    const del = el('button', { class: 'btn small ghost', type: 'button', text: 'Delete' });
+    const del = el('button', { class: 'btn small ghost btn-delete', type: 'button', text: 'Delete' });
     del.addEventListener('click', async () => {
       if (del.dataset.armed) { await api('history/' + r.id, undefined, 'DELETE'); rows = rows.filter(x => x.id !== r.id); stats(); list(); return; }
       del.dataset.armed = 1; del.textContent = 'Confirm delete'; setTimeout(() => { del.textContent = 'Delete'; delete del.dataset.armed; }, 3000);
     });
+    // Task 10: copy-link button
+    const copyBtn = el('button', { class: 'btn small ghost', type: 'button', text: 'Copy link', 'aria-label': 'Copy link to this plan' });
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.origin + '/planner?id=' + r.id);
+        copyBtn.textContent = 'Copied!';
+        copyBtn.setAttribute('aria-label', 'Link copied to clipboard');
+        setTimeout(() => { copyBtn.textContent = 'Copy link'; copyBtn.setAttribute('aria-label', 'Copy link to this plan'); }, 1500);
+      } catch { copyBtn.textContent = 'Copy failed'; setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 1500); }
+    });
     const row = el('div', { class: 'row' },
       el('div', {}, el('h3', { text: `${title(req.origin)} to ${title(req.destination)}` }), el('div', { class: 'meta', text: `${req.weight_kg} kg · ${usd(req.budget_usd)} budget · ${req.deadline_days} days · ${fmt(r.created)}` })),
       s ? el('span', { class: 'tag ok', text: `${s.mode} · ${usd(s.cost_usd)} · ${s.eta_days} d` }) : el('span', { class: 'tag bad', text: 'no feasible route' }),
-      el('div', { class: 'acts' }, el('a', { class: 'btn small', href: '/planner?id=' + r.id, text: 'Open' }), del));
+      el('div', { class: 'acts', role: 'status', 'aria-live': 'polite' }, el('a', { class: 'btn small', href: '/planner?id=' + r.id, text: 'Open' }), copyBtn, del));
     row.style.setProperty('--i', Math.min(i, 8)); row.classList.add('rv', 'in'); box.append(row);
   });
 }

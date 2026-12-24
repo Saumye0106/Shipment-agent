@@ -13,6 +13,31 @@ OFFLINE_WEATHER = 'seasonal model (offline)'
 OFFLINE_CONGESTION = 'seeded congestion model (offline)'
 OFFLINE_PRICING = 'rate model (offline)'
 
+# Per-port, per-month congestion multiplier overrides for documented peak periods.
+# Keys are (city_name, month_number). Cities not listed fall back to the base dict.
+CONGESTION_CALENDAR = {
+    # Shanghai: Chinese New Year pre-loading surge (Jan–Feb), year-end rush (Dec)
+    ('shanghai', 1): 1.8, ('shanghai', 2): 2.2, ('shanghai', 12): 1.5,
+    # Los Angeles: retail peak season
+    ('los angeles', 9): 1.8, ('los angeles', 10): 2.0, ('los angeles', 11): 1.9,
+    # Rotterdam: pre-Christmas / Q4 surge
+    ('rotterdam', 10): 1.4, ('rotterdam', 11): 1.5,
+    # Singapore: relatively stable; minor peaks in Jul–Aug
+    ('singapore', 7): 1.1, ('singapore', 8): 1.1,
+    # Mumbai: monsoon slowdown
+    ('mumbai', 6): 1.8, ('mumbai', 7): 2.0, ('mumbai', 8): 1.9,
+    # Hamburg: winter slowdown
+    ('hamburg', 12): 1.3, ('hamburg', 1): 1.3,
+    # Busan: Chinese New Year ripple
+    ('busan', 2): 1.3,
+    # Lagos: consistently congested; year-end spike
+    ('lagos', 1): 3.5, ('lagos', 12): 3.5,
+    # New York: pre-holiday surge
+    ('new york', 10): 1.6, ('new york', 11): 1.7,
+    # Shenzhen / Hong Kong: CNY
+    ('shenzhen', 1): 1.7, ('shenzhen', 2): 2.0,
+}
+
 
 def money(x):
     return float(D(str(x)).quantize(D('.01'), rounding=ROUND_HALF_UP))
@@ -128,16 +153,55 @@ class Toolbox:
 
     @staticmethod
     def congestion(a, b, mode, month):
-        base = {'rotterdam': 1.2, 'shanghai': 2.0, 'singapore': .8, 'los angeles': 2.2, 'new york': 1.4, 'hamburg': 1.1,
-                'mumbai': 1.6, 'chennai': 1.3, 'dubai': .7, 'antwerp': 1.2, 'busan': .9, 'shenzhen': 1.8, 'durban': 1.7, 'lagos': 3.0, 'mombasa': 2.2}
+        base = {
+            'rotterdam': 1.2, 'shanghai': 2.0, 'singapore': .8, 'los angeles': 2.2,
+            'new york': 1.4, 'hamburg': 1.1, 'mumbai': 1.6, 'chennai': 1.3,
+            'dubai': .7, 'antwerp': 1.2, 'busan': .9, 'shenzhen': 1.8,
+            'durban': 1.7, 'lagos': 3.0, 'mombasa': 2.2,
+            # New cities (Task 2)
+            'bangkok': 1.5, 'jakarta': 1.4, 'ho chi minh': 1.3,
+            'muscat': .8, 'buenos aires': 1.6, 'lima': 1.4,
+            'miami': 1.1, 'barcelona': 1.0, 'genoa': 1.0,
+            'houston': 1.3, 'kolkata': 1.5, 'jeddah': 1.1,
+        }
         peak = 1.4 if month in (9, 10, 11) else 1.0
+
+        def _port_dwell(city, month):
+            cal_key = (city, month)
+            if cal_key in CONGESTION_CALENDAR:
+                return CONGESTION_CALENDAR[cal_key], True
+            return base.get(city, 1.0), False
+
         if mode == 'sea':
-            days = sum(base.get(c, 1.0) for c in (a, b)) * peak; why = 'port dwell at both ports'
+            dwell_a, cal_a = _port_dwell(a, month)
+            dwell_b, cal_b = _port_dwell(b, month)
+            # Only apply global peak multiplier to cities that didn't use the calendar
+            if not cal_a:
+                dwell_a *= peak
+            if not cal_b:
+                dwell_b *= peak
+            days = round(dwell_a + dwell_b, 1)
+            why = 'port dwell at both ports'
+            detail = []
+            if cal_a:
+                detail.append(f'{a} (calendar month {month})')
+            if cal_b:
+                detail.append(f'{b} (calendar month {month})')
         elif mode == 'air':
-            days = .4; why = 'airport handling queue'
+            days = .4
+            why = 'airport handling queue'
+            detail = []
         else:
-            days = .5 if CITIES[a].country != CITIES[b].country else 0; why = 'border crossing' if days else 'no border crossing'
-        return {'delay_days': round(days, 1), 'reason': why, 'source': OFFLINE_CONGESTION}
+            days = .5 if CITIES[a].country != CITIES[b].country else 0
+            why = 'border crossing' if days else 'no border crossing'
+            detail = []
+
+        return {
+            'delay_days': round(days, 1),
+            'reason': why,
+            'source': OFFLINE_CONGESTION,
+            'seasonal_detail': detail,
+        }
 
 
 WEATHER_DELAY = {'sea': {'medium': 1.0, 'high': 2.0}, 'road': {'medium': .5, 'high': 1.0}, 'air': {'medium': .2, 'high': .5}}

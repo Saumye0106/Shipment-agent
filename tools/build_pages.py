@@ -4,7 +4,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[1] / 'frontend'
 NAV = [('Planner', '/planner'), ('Compare', '/compare'), ('Archive', '/archive'), ('How it works', '/how-it-works')]
 
-def shell(title, desc, body_class, js, extra_css, main, bg=''):
+def shell(title, desc, body_class, js, extra_css, main):
     css = ''.join(f'<link rel="stylesheet" href="/{c}.css">' for c in ['style'] + extra_css)
     nav = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{desc}"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#12040a"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>{css}<script type="module" src="/js/{js}.js"></script></head>

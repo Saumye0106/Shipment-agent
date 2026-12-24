@@ -85,7 +85,7 @@ class BrowserTests(unittest.TestCase):
         pg.goto(self.url + '/archive'); pg.wait_for_selector('.row'); n = pg.locator('.row').count(); self.assertGreaterEqual(n, 1)
         self.assertTrue(pg.locator('#stats b').first.text_content().strip() != '')
         pg.fill('#filter', 'zzz'); self.assertIn('Nothing matches', pg.locator('#list').text_content()); pg.fill('#filter', '')
-        pg.locator('.row .btn.ghost').first.click(); pg.locator('.row .btn.ghost').first.click(); expect(pg.locator('.row')).to_have_count(n - 1)
+        pg.locator('.row .btn-delete').first.click(); pg.locator('.row .btn-delete').first.click(); expect(pg.locator('.row')).to_have_count(n - 1)
 
     def test_compare_what_if_changes_answer_and_never_saves(self):
         before = len(saved_rows()); pg = self.page(); pg.goto(self.url + '/compare?origin=dubai&destination=rotterdam'); expect(pg.locator('#verdict')).to_contain_text('wins')

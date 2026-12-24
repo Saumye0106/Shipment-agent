@@ -28,7 +28,7 @@ class HTTPTests(unittest.TestCase):
    with self.assertRaises(urllib.error.HTTPError) as e:self.request(p)
    self.assertEqual(e.exception.code,404)
  def test_meta_and_catalog(self):
-  self.assertEqual(json.load(self.request('/api/meta'))['version'],'3.1')
+  self.assertEqual(json.load(self.request('/api/meta'))['version'],'3.2')
   cat=json.load(self.request('/api/catalog'));self.assertIn('dubai',cat);self.assertEqual(set(cat['dubai']),{'lat','lon','country','port','region'})
  def test_history_get_and_delete(self):
   r=json.load(self.request('/api/ship',BASE));one=json.load(self.request('/api/history/'+r['id']));self.assertEqual(one['id'],r['id'])

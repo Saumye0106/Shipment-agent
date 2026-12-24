@@ -1,5 +1,5 @@
 """Perspective harbour scene: a 3D container ship projected to SVG. Run: python gen.py > scene.svg"""
-import math, random
+import random
 f, H0, CAMY, CX = 1000, 630, 70, 720
 HAZE = (200, 53, 95)
 def hexrgb(h): h=h.lstrip('#'); return tuple(int(h[i:i+2],16) for i in (0,2,4))
@@ -24,7 +24,7 @@ def ship(cx,cz,s,d,mir=False,seed=1,nb=14,nr=5,prec=1):
         eu,ev=u2-u1,v2-v1; nu,nv=ev,-eu   # outward normal for this winding is (ev,-eu)
         n=((nu*dx+nv*rx),(nu*dz+nv*rz)); mx,_,mz=W((u1+u2)/2,(v1+v2)/2,0)
         if n[0]*(-mx)+n[1]*(-mz)>0:
-            z=mz; shade=.55+.45*max(0,min(1,(n[0]+1)/2))
+            z=mz
             face([(u1,v1,0),(u2,v2,0),(u2,v2,FB),(u1,v1,FB)],fade('#0b0306',z),(1e9,0))
             face([(u1,v1,0),(u2,v2,0),(u2,v2,2.6),(u1,v1,2.6)],fade('#7d1a3a',z),(1e9,1))
     if not mir: face([(u,v,FB) for u,v in hull],fade('#2c0b17',cz),(1e9,2))

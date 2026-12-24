@@ -30,10 +30,18 @@ la_off-pac_e pac_e-pac_mid pac_mid-pac_w pac_w-tokyo_off tokyo_off-shikoku_s shi
 natuna-singapore_off singapore_off-malacca_e malacca_e-malacca_m malacca_m-malacca_w malacca_w-sri sri-colombo_off sri-comorin colombo_off-comorin comorin-india_w india_w-mumbai_off
 india_w-arabian comorin-arabian sri-arabian sri-sri_e sri_e-chennai_off chennai_off-bay_mid bay_mid-kolkata_off bay_mid-malacca_w malacca_w-sri_e
 singapore_off-karimata karimata-java_sea java_sea-banda banda-arafura arafura-torres torres-coral coral-sydney_off pac_w-shikoku_s'''.split()
-PORT_HUB = {'dubai': 'gulf_in', 'jeddah': 'jeddah_off', 'rotterdam': 'north_sea', 'antwerp': 'north_sea', 'hamburg': 'elbe', 'london': 'thames', 'istanbul': 'marmara',
-            'mumbai': 'mumbai_off', 'chennai': 'chennai_off', 'kolkata': 'kolkata_off', 'colombo': 'colombo_off', 'singapore': 'singapore_off', 'shanghai': 'shanghai_off',
-            'shenzhen': 'hk_off', 'hong kong': 'hk_off', 'tokyo': 'tokyo_off', 'busan': 'busan_off', 'sydney': 'sydney_off', 'new york': 'ny_off', 'houston': 'houston_off',
-            'los angeles': 'la_off', 'santos': 'santos_off', 'durban': 'dur_off', 'mombasa': 'ea_off', 'lagos': 'guinea'}
+PORT_HUB = {'dubai': 'gulf_in', 'jeddah': 'jeddah_off', 'muscat': 'gulf_oman',
+            'rotterdam': 'north_sea', 'antwerp': 'north_sea', 'hamburg': 'elbe',
+            'barcelona': 'alboran', 'genoa': 'med_c',
+            'london': 'thames', 'istanbul': 'marmara',
+            'mumbai': 'mumbai_off', 'chennai': 'chennai_off', 'kolkata': 'kolkata_off', 'colombo': 'colombo_off',
+            'singapore': 'singapore_off',
+            'bangkok': 'singapore_off', 'jakarta': 'karimata', 'ho chi minh': 'natuna',
+            'shanghai': 'shanghai_off', 'shenzhen': 'hk_off', 'hong kong': 'hk_off',
+            'tokyo': 'tokyo_off', 'busan': 'busan_off', 'sydney': 'sydney_off',
+            'new york': 'ny_off', 'houston': 'houston_off', 'los angeles': 'la_off', 'miami': 'florida_str',
+            'santos': 'santos_off', 'buenos aires': 'santos_off', 'lima': 'mex_w',
+            'durban': 'dur_off', 'mombasa': 'ea_off', 'lagos': 'guinea'}
 ALLOWANCE = 1.0
 
 

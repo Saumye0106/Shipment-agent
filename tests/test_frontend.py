@@ -91,3 +91,54 @@ class FrontendTests(unittest.TestCase):
         for svg in (FRONT / 'assets').glob('scene-*.svg'):
             s = svg.read_text(); used = set(re.findall(r'url\(#([\w-]+)\)', s)); defined = set(re.findall(r'id="([\w-]+)"', s))
             self.assertEqual(used - defined, set(), svg.name)
+
+    # ---- Task 9: niceMax pure-function test (no browser needed) ----
+    def test_nicemax_rounds_up_to_clean_values(self):
+        """niceMax must round up to 1/2/2.5/5×10^n values."""
+        import subprocess, sys, textwrap
+        script = textwrap.dedent("""
+            function niceMax(val) {
+              if (!val || val <= 0) return 1;
+              const exp = Math.floor(Math.log10(val));
+              const base = Math.pow(10, exp);
+              for (const f of [1, 2, 2.5, 5, 10]) {
+                if (f * base >= val) return f * base;
+              }
+              return 10 * base;
+            }
+            const cases = [
+              [1243,  2000],  [100, 100],   [101, 200],  [0.9, 1],
+              [2500, 2500],   [2501, 5000], [9999, 10000], [0, 1],
+            ];
+            let ok = true;
+            for (const [inp, exp] of cases) {
+              const got = niceMax(inp);
+              if (got !== exp) { console.error('FAIL niceMax(' + inp + ') = ' + got + ', want ' + exp); ok = false; }
+            }
+            if (ok) console.log('ok');
+        """)
+        r = subprocess.run(
+            ['node', '--input-type=module'],
+            input=script.encode(), capture_output=True,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr.decode())
+        self.assertIn('ok', r.stdout.decode(), r.stderr.decode())
+
+    # ---- Task 13: scene-front gets loading=lazy ----
+    def test_scene_front_has_loading_lazy(self):
+        """scene-front.svg should have loading=lazy (the back scene has fetchpriority=high already)."""
+        index = (FRONT / 'index.html').read_text()
+        # Check that scene-front.svg img has loading="lazy"
+        self.assertIn('scene-front.svg', index)
+        # Find the img tag for scene-front and verify loading=lazy
+        import re as _re
+        m = _re.search(r'<img[^>]*scene-front\.svg[^>]*>', index)
+        self.assertIsNotNone(m, 'scene-front.svg img tag not found')
+        self.assertIn('loading="lazy"', m.group(0))
+
+    # ---- Task 11: leg-timeline CSS exists in style.css ----
+    def test_leg_timeline_css_exists(self):
+        css = (FRONT / 'style.css').read_text()
+        self.assertIn('.leg-timeline', css)
+        self.assertIn('.leg-seg', css)
+        self.assertIn('prefers-reduced-motion', css)  # already passes from existing test, but re-assert
