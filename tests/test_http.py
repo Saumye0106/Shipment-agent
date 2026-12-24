@@ -6,7 +6,7 @@ from test_engine import BASE
 class HTTPTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.temp=tempfile.TemporaryDirectory();server.DB=Path(cls.temp.name)/'test.db';cls.http=ThreadingHTTPServer(('127.0.0.1',0),server.Handler);cls.thread=threading.Thread(target=cls.http.serve_forever,daemon=True);cls.thread.start();cls.url=f'http://127.0.0.1:{cls.http.server_port}'
+  cls.temp=tempfile.TemporaryDirectory(ignore_cleanup_errors=True);server.DB=Path(cls.temp.name)/'test.db';cls.http=ThreadingHTTPServer(('127.0.0.1',0),server.Handler);cls.thread=threading.Thread(target=cls.http.serve_forever,daemon=True);cls.thread.start();cls.url=f'http://127.0.0.1:{cls.http.server_port}'
  @classmethod
  def tearDownClass(cls):cls.http.shutdown();cls.http.server_close();cls.thread.join();cls.temp.cleanup()
  def request(self,path,data=None):

@@ -11,7 +11,7 @@ from test_engine import BASE
 class ServerCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temp = tempfile.TemporaryDirectory(); server.DB = Path(cls.temp.name) / 'r.db'
+        cls.temp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True); server.DB = Path(cls.temp.name) / 'r.db'
         cls.http = ThreadingHTTPServer(('127.0.0.1', 0), server.Handler); cls.port = cls.http.server_port
         cls.thread = threading.Thread(target=cls.http.serve_forever, daemon=True); cls.thread.start()
 
