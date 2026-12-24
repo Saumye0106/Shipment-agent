@@ -36,10 +36,14 @@ def connect():
     `sqlite3` as a context manager only wraps the transaction (commit/rollback),
     it does NOT close the connection — leaving it open leaks a file descriptor per
     request.  This wrapper adds the missing close() in a finally block.
+
+    The table is created here (IF NOT EXISTS) so the first call always
+    succeeds regardless of whether _init_db() ran at startup.
     """
     DB.parent.mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(DB)
     try:
+        c.execute('CREATE TABLE IF NOT EXISTS plans (id TEXT PRIMARY KEY, created TEXT, result TEXT)')
         yield c
         c.commit()
     except Exception:
